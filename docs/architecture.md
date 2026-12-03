@@ -91,7 +91,7 @@ luanti-classroom-kit/
 
 ### tools/ と更新管理
 
-- `tools/fetch-deps`：`deps.lock.json` に従って、ContentDB または Git から決められた版を取り込み、ハッシュを確かめ、`patches/locale` を重ねる
+- `tools/fetch-deps`：`deps.lock.json` に従って、ContentDB から決められた版を取り込み、ハッシュを確かめ、`patches/locale` を重ねる（形式と使い方は [deps-lock.md](deps-lock.md)。Git からの取り込みは必要になったら足す）
 - GitHub Actions（週 1 回）：Luanti のリリース（GitHub）と、ContentDB で固定している各パッケージの最新リリースを確認する。lock より新しいものやセキュリティ修正があれば Issue を立てる
 - CI：`luacheck`、companion のテスト、サーバーを起動して自作 MOD の読み込みエラーがないかの確認
 

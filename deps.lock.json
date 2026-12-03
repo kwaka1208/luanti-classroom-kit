@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "comment": "外部の依存の版を固定する。書き換えたら python3 tools/fetch-deps を実行する。形式は docs/deps-lock.md",
+  "engine": {
+    "name": "luanti",
+    "version": "5.18.1",
+    "git": "https://github.com/luanti-org/luanti.git",
+    "commit": "d4692a50d06084b2ad422a8c6b050693563225af",
+    "docker_image": "ghcr.io/luanti-org/luanti:5.18.1@sha256:266628af3ba1ddc0a5ed0fab9b3790ab1f80881f999531efd97166a7417de028",
+    "docker_platforms": [
+      "linux/amd64",
+      "linux/arm64"
+    ]
+  },
+  "vendor_dir": "game/lck/mods/_vendor",
+  "packages": [
+    {
+      "name": "classroom",
+      "kind": "mod",
+      "version": "0.3.4",
+      "license": "MIT",
+      "media_license": "MIT",
+      "source": {
+        "type": "contentdb",
+        "package": "rubenwardy/classroom",
+        "release": 35452,
+        "commit": "a8df7bdcf01fcb2da3224838b094909e2e37fae2",
+        "url": "https://cdn.content.luanti.org/uploads/f626c6119f.zip",
+        "sha256": "bcd02d3dcb036823eba61bfbd9c5ccc86daa693f96330aa72b5db8b170cb927d"
+      },
+      "dest": "game/lck/mods/_vendor/classroom"
+    },
+    {
+      "name": "areas",
+      "kind": "mod",
+      "version": "2026-07-30",
+      "license": "LGPL-2.1-only",
+      "media_license": "LGPL-2.1-only",
+      "source": {
+        "type": "contentdb",
+        "package": "ShadowNinja/areas",
+        "release": 37877,
+        "commit": "0dc1c67fff21142e6f2081a9280a6b63d65b4901",
+        "url": "https://cdn.content.luanti.org/uploads/5fd8d24be6.zip",
+        "sha256": "fa871c577841ae6fb339a5851c4eeeba2d8f22cd0b9dd610ecb910f76ddfc72a"
+      },
+      "dest": "game/lck/mods/_vendor/areas"
+    }
+  ]
+}

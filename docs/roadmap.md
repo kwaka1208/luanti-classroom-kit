@@ -10,7 +10,7 @@
 - [x] 土台のゲームの比較表を作る（Mineclonia と VoxeLibre。下の観点で）→ オーナーに判断を求める（[比較表](base-game-comparison.md)。判断待ち）
   - Android（Chromebook）での軽さ、ライセンス、更新の頻度、子ども向けにしたときに外す要素の多さ、同梱する MOD との相性
 - [x] リポジトリの土台：`.luacheckrc`、`.editorconfig`、CI（luacheck）
-- [ ] `deps.lock.json` の形式を決め、`tools/fetch-deps` を作る
+- [x] `deps.lock.json` の形式を決め、`tools/fetch-deps` を作る（[deps-lock.md](deps-lock.md)。土台のゲームは決まってから lock に足す）
 - [ ] `game/lck` の `game.conf` と `lck_core`（権限プリセット、`/lck_help`、授業向けの既定値）
 - [ ] `lck_accounts`（名簿の読み込み、パスワードの自動作成、名簿にない人を断る）
 - [ ] `config/` にサーバー設定のひな形
