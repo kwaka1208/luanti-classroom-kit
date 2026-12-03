@@ -13,7 +13,7 @@
 - [x] `deps.lock.json` の形式を決め、`tools/fetch-deps` を作る（[deps-lock.md](deps-lock.md)。土台のゲームは決まってから lock に足す）
 - [x] `game/lck` の `game.conf` と `lck_core`（権限プリセット、`/lck_help`、授業向けの既定値）。土台のゲームの `first_mod` などは、決まってから足す
 - [x] `lck_accounts`（名簿の読み込み、パスワードの自動作成、名簿にない人を断る）
-- [ ] `config/` にサーバー設定のひな形
+- [x] `config/` にサーバー設定のひな形（`config/minetest.conf.example`）
 - [ ] `dist/docker`：Luanti サーバーの Docker 構成（amd64 / arm64）
 - [ ] 教員向けの手引き `docs/guide/setup.md`（起動 → 名簿 → 接続先を伝える）
 - [ ] 要実機確認：Windows・Mac・Chromebook から接続できる
