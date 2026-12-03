@@ -15,7 +15,7 @@
 - [x] `lck_accounts`（名簿の読み込み、パスワードの自動作成、名簿にない人を断る）
 - [x] `config/` にサーバー設定のひな形（`config/minetest.conf.example`）
 - [x] `dist/docker`：Luanti サーバーの Docker 構成（amd64 / arm64）。amd64 はビルドと起動を確認済み
-- [ ] 教員向けの手引き `docs/guide/setup.md`（起動 → 名簿 → 接続先を伝える）
+- [x] 教員向けの手引き `docs/guide/setup.md`（起動 → 名簿 → 接続先を伝える）。名簿の書き方は `docs/guide/roster.md`
 - [ ] 要実機確認：Windows・Mac・Chromebook から接続できる
 - [ ] 要実機確認：Mac で公式版を開くとき、Gatekeeper の警告で止まらないか。止まる場合の手順
 - [ ] 要実機確認：各端末で、日本語入力（IME）でチャットできるか

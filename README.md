@@ -2,7 +2,7 @@
 
 オープンソースのボクセルゲームエンジン [Luanti](https://www.luanti.org/)（旧 Minetest）を、学校の授業で使えるようにするためのサーバー側パッケージです。教育版マインクラフトの代わりとして使えることを目指しています。
 
-> **状態：設計段階**です。まだ動くものはありません。設計は [`docs/`](docs/) にまとめています。
+> **状態：v0.1 の開発中**です。Docker でサーバーが起動し、名簿の人だけが入れるところまでできています。土台のゲームはまだ決まっていません（[比較表](docs/base-game-comparison.md)）。
 
 ## これは何か
 
@@ -27,12 +27,14 @@ Luanti は無料で軽く、自分のサーバーで動かせるので、授業�
 
 ## ドキュメント
 
+- [サーバーの用意（教員・管理する人向け）](docs/guide/setup.md)、[名簿の作り方](docs/guide/roster.md)
 - [要件](docs/requirements.md)：なぜ作るのか、何を補うのか、対象と対象外
 - [アーキテクチャ](docs/architecture.md)：全体の構成とコンポーネント
 - [lck_blocks 仕様](docs/lck_blocks-spec.md)：ブロックプログラミングの命令と通信の仕様
 - [ロードマップ](docs/roadmap.md)：v0.1〜v0.3 のタスクと完了条件
 - [決定事項・未決事項](docs/decisions.md)
 - [土台のゲームの比較](docs/base-game-comparison.md)
+- [deps.lock.json と tools/fetch-deps](docs/deps-lock.md)
 
 ---
 
