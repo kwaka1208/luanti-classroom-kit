@@ -1,0 +1,3 @@
+# true にすると、名簿（ワールドのフォルダの roster.csv）にない名前では入れない。
+# サーバーの管理者（設定の name）は、名簿になくても入れる。
+lck_accounts_roster_only (名簿にない人を断る) bool true

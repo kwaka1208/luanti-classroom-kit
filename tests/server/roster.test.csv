@@ -1,0 +1,8 @@
+﻿name,password,role,group
+t-sato,teach-pass,teacher,
+s3a-01,,student,3-A
+s3a-02,,,3-A
+s3b-01,"fixed,pw",student,3-B
+山田,,student,3-A
+S3A-01,,student,3-A
+x-bad,,admin,

@@ -62,8 +62,8 @@ luanti-classroom-kit/
 
 - サーバーの起動時に、ワールドのフォルダにある `roster.csv` を読み込み、アカウントを作る・権限を設定する
 - `core.register_on_prejoinplayer` で、名簿にない名前の接続を断る
-  - 新しい名前で接続したときに、アカウントが作られるのが prejoin の前か後かは、対象のバージョンで検証する
-- 名簿の形式（ヘッダーあり、UTF-8）：
+  - 5.18.1 のソースで、prejoin はアカウントを作る処理（`createAuth`）より前に呼ばれることを確かめた（[guide/roster.md](guide/roster.md) の「仕組み」）
+- 名簿の形式（ヘッダーあり、UTF-8。詳しくは [guide/roster.md](guide/roster.md)）：
 
   ```csv
   name,password,role,group
@@ -72,6 +72,8 @@ luanti-classroom-kit/
   ```
 
   - `password` が空なら自動で作る。作ったパスワードは `roster.out.csv` に書き出し、教員が配る。このファイルはコミットしない
+  - `group` は Classroom のグループにする（Classroom があるとき）
+  - 教員のコマンド：`/lck_passwd <名前>`（パスワードを作り直す）、`/lck_roster_reload`（名簿を読み直す）
   - `name` には本名を使わない（ログイン ID にする）
 - パスワードのハッシュは `core.get_password_hash(name, raw)` で作り、`core.get_auth_handler()` で登録する
 

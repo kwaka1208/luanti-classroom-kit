@@ -48,6 +48,12 @@ register_liquid("lava", { lava = 3, liquid = 2 })
 register_liquid("water", { water = 3, liquid = 3 })
 
 local tests = {}
+-- 実行の順番。状態を変えるテスト（読み直し、パスワードの作り直し）は後ろに置く
+local order = {
+	"settings_from_game_conf", "lava_override", "roles", "help",
+	"roster_parse", "roster_loaded", "prejoin", "generate_password",
+	"roster_reload_is_idempotent", "passwd_command",
+}
 local async_tests = {}
 
 function tests.settings_from_game_conf()
@@ -110,6 +116,110 @@ function tests.lava_override()
 	check(core.registered_nodes["lck_test:water_source"].liquid_range ~= 0, "水まで流れなくなっている")
 end
 
+function tests.roster_parse()
+	local r = lck_accounts.parse_roster("name,password,role,group\nok-1,,student,A\n")
+	check(#r.entries == 1 and #r.errors == 0, "正しい名簿が読めない")
+	r = lck_accounts.parse_roster("\130\160name,password\n") -- Shift_JIS 風
+	check(#r.errors == 1 and r.errors[1]:find("UTF-8", 1, true), "UTF-8 でない名簿を検出できない")
+	r = lck_accounts.parse_roster("name,role\n")
+	check(#r.errors == 1 and r.errors[1]:find("見出し", 1, true), "見出しの不足を検出できない")
+	r = lck_accounts.parse_roster("group,role,password,name\n\"a\"\"b\",teacher,,t-1\n")
+	check(#r.entries == 1 and r.entries[1].group == 'a"b' and r.entries[1].role == "teacher",
+		"列の順番が違う名簿、または引用符が読めない")
+end
+
+function tests.roster_loaded()
+	-- tests/server/roster.test.csv：正しい行 4、読めない行 3
+	local auth = core.get_auth_handler()
+	for _, name in ipairs({ "t-sato", "s3a-01", "s3a-02", "s3b-01" }) do
+		check(auth.get_auth(name), name .. " のアカウントがない")
+		check(lck_accounts.in_roster(name), name .. " が名簿にない")
+	end
+	check(not auth.get_auth("x-bad"), "読めない行のアカウントができた")
+	check(lck_core.get_role("t-sato") == "teacher", "t-sato が教員ではない")
+	check(lck_core.get_role("s3a-02") == "student", "role が空の人が生徒にならない")
+	check(core.get_player_privs("t-sato").teacher, "t-sato に teacher の権限がない")
+	check(not core.get_player_privs("s3a-01").teacher, "s3a-01 に teacher の権限がある")
+	-- 名簿に書いたパスワード
+	check(core.check_password_entry("t-sato", auth.get_auth("t-sato").password, "teach-pass"),
+		"名簿のパスワードで入れない")
+	check(core.check_password_entry("s3b-01", auth.get_auth("s3b-01").password, "fixed,pw"),
+		"引用符の中のカンマを含むパスワードが違う")
+	-- 自動で作ったパスワードが roster.out.csv にあり、それで入れる
+	local f = io.open(core.get_worldpath() .. "/roster.out.csv")
+	check(f, "roster.out.csv がない")
+	local out = f:read("*a")
+	f:close()
+	for _, name in ipairs({ "s3a-01", "s3a-02" }) do
+		local pw = out:match("\n" .. name:gsub("%-", "%%-") .. ",([^,]+),")
+		check(pw and pw:match("^[a-z2-9]+%-[a-z2-9]+$"), name .. " のパスワードが roster.out.csv にない")
+		check(core.check_password_entry(name, auth.get_auth(name).password, pw), name .. " のパスワードが違う")
+	end
+	check(not out:find("t-sato", 1, true), "名簿にパスワードがある人まで roster.out.csv に書かれた")
+	-- classroom のグループ
+	local g = classroom.get_group("3-A")
+	check(g and #g.students == 2, "classroom のグループ 3-A に 2 人いない")
+	check(classroom.get_group("3-B"), "classroom のグループ 3-B がない")
+end
+
+function tests.roster_reload_is_idempotent()
+	local before = io.open(core.get_worldpath() .. "/roster.out.csv"):read("*a")
+	local report = lck_accounts.load()
+	check(report.created == 0 and #report.generated == 0 and report.roles == 0 and report.passwords == 0,
+		"2 回目の読み込みで何かが変わった")
+	check(#report.errors == 3, "読めない行の数が 3 ではない: " .. #report.errors)
+	local after = io.open(core.get_worldpath() .. "/roster.out.csv"):read("*a")
+	check(before == after, "2 回目の読み込みで roster.out.csv が変わった")
+	-- 授業中に変えた権限は、読み直しても消えない
+	local privs = core.get_player_privs("s3a-01")
+	privs.fly = true
+	core.set_player_privs("s3a-01", privs)
+	lck_accounts.load()
+	check(core.get_player_privs("s3a-01").fly, "読み直しで、授業中に与えた権限が消えた")
+end
+
+function tests.prejoin()
+	local function join(name)
+		for _, fn in ipairs(core.registered_on_prejoinplayers) do
+			local reason = fn(name, "127.0.0.1")
+			if reason then
+				return reason
+			end
+		end
+	end
+	check(join("s3a-01") == nil, "名簿の人が断られた")
+	check(join("lck_test_admin") == nil, "管理者が断られた")
+	local r = join("nobody")
+	check(r and r:find("名簿にない", 1, true), "名簿にない人が入れる")
+	r = join("S3A-02")
+	check(r and r:find("s3a-02", 1, true), "大文字・小文字の違いを教えない")
+end
+
+function tests.passwd_command()
+	local cmd = core.registered_chatcommands.lck_passwd
+	local ok, msg = cmd.func("t-sato", "s3a-01")
+	check(ok, "生徒のパスワードを作り直せない: " .. tostring(msg))
+	local pw = msg:match("([a-z2-9]+%-[a-z2-9]+)")
+	local auth = core.get_auth_handler()
+	check(pw and core.check_password_entry("s3a-01", auth.get_auth("s3a-01").password, pw),
+		"作り直したパスワードで入れない")
+	ok = cmd.func("t-sato", "t-sato")
+	check(not ok, "教員のパスワードを作り直せた")
+	ok = cmd.func("t-sato", "nobody")
+	check(not ok, "存在しない人のパスワードを作り直せた")
+	check(cmd.privs.teacher, "/lck_passwd が teacher の権限を求めていない")
+end
+
+function tests.generate_password()
+	local seen = {}
+	for _ = 1, 200 do
+		local pw = lck_accounts.generate_password()
+		check(#pw == 9 and pw:match("^[a-hjkmnp-z2-9]+%-[a-hjkmnp-z2-9]+$"), "パスワードの形が違う: " .. pw)
+		check(not seen[pw], "同じパスワードができた")
+		seen[pw] = true
+	end
+end
+
 -- 実際に置いて、溶岩は流れず、水は流れることを確かめる
 async_tests.liquid_flow = function(done)
 	local base = { x = 0, y = 100, z = 0 }
@@ -146,12 +256,16 @@ end
 
 core.register_on_mods_loaded(function()
 	core.after(0.5, function()
-		local names = {}
-		for name in pairs(tests) do
-			names[#names + 1] = name
+		local listed = {}
+		for _, name in ipairs(order) do
+			listed[name] = true
 		end
-		table.sort(names)
-		for _, name in ipairs(names) do
+		for name in pairs(tests) do
+			if not listed[name] then
+				error("lck_test: order に " .. name .. " がありません")
+			end
+		end
+		for _, name in ipairs(order) do
 			local ok, err = pcall(tests[name])
 			if ok then
 				results[#results + 1] = "PASS " .. name

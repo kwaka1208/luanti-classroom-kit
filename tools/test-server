@@ -14,6 +14,8 @@ mkdir -p "$WORK/games" "$WORK/worlds/test/worldmods"
 cp -r "$ROOT/game/lck" "$WORK/games/lck"
 cp -r "$ROOT/tests/server/lck_test" "$WORK/worlds/test/worldmods/lck_test"
 cp "$ROOT/tests/server/lck_test.conf" "$WORK/test.conf"
+# 架空の名簿（BOM・CRLF・引用符・読めない行を含む）
+cp "$ROOT/tests/server/roster.test.csv" "$WORK/worlds/test/roster.csv"
 printf 'gameid = lck\nbackend = sqlite3\nauth_backend = sqlite3\nplayer_backend = sqlite3\nmod_storage_backend = sqlite3\n' \
 	> "$WORK/worlds/test/world.mt"
 
@@ -36,9 +38,11 @@ if ! grep -q '^LCK_TEST DONE 0$' "$WORK/stdout.txt"; then
 	[ -f "$WORK/debug.txt" ] && { echo "---- debug.txt ----"; grep -E 'ERROR|WARNING' "$WORK/debug.txt" | tail -n 40; }
 	exit 1
 fi
-if grep -qE 'ERROR\[' "$WORK/debug.txt"; then
+# 想定内のエラー（テスト用の名簿にわざと入れた、読めない行）は除く
+unexpected="$(grep -E 'ERROR\[' "$WORK/debug.txt" | grep -v '\[lck_accounts\] roster.csv [0-9]* 行目' || true)"
+if [ -n "$unexpected" ]; then
 	echo "---- debug.txt にエラーがあります ----"
-	grep -E 'ERROR\[' "$WORK/debug.txt"
+	echo "$unexpected"
 	exit 1
 fi
 echo "サーバー起動テスト：成功（終了コード $code）"
