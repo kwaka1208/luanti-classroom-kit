@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+# サーバー起動テスト：deps.lock.json の Docker イメージで Luanti サーバーを起動し、
+# tests/server/lck_test のチェックを走らせる。先に python3 tools/fetch-deps を実行しておく。
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+IMAGE="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["engine"]["docker_image"])' "$ROOT/deps.lock.json")"
+
+python3 "$ROOT/tools/fetch-deps" --check
+
+WORK="$(mktemp -d)"
+trap 'rm -rf "$WORK"' EXIT
+mkdir -p "$WORK/games" "$WORK/worlds/test/worldmods"
+cp -r "$ROOT/game/lck" "$WORK/games/lck"
+cp -r "$ROOT/tests/server/lck_test" "$WORK/worlds/test/worldmods/lck_test"
+cp "$ROOT/tests/server/lck_test.conf" "$WORK/test.conf"
+printf 'gameid = lck\nbackend = sqlite3\nauth_backend = sqlite3\nplayer_backend = sqlite3\nmod_storage_backend = sqlite3\n' \
+	> "$WORK/worlds/test/world.mt"
+
+set +e
+timeout 120 docker run --rm \
+	--user "$(id -u):$(id -g)" \
+	-e HOME=/data -e LUANTI_GAME_PATH=/data/games \
+	-v "$WORK:/data" \
+	--entrypoint /usr/local/bin/luantiserver \
+	"$IMAGE" \
+	--config /data/test.conf --world /data/worlds/test --gameid lck --logfile /data/debug.txt \
+	> "$WORK/stdout.txt" 2>&1
+code=$?
+set -e
+
+grep -E '^LCK_TEST ' "$WORK/stdout.txt" || true
+if ! grep -q '^LCK_TEST DONE 0$' "$WORK/stdout.txt"; then
+	echo "---- サーバーの出力（失敗） ----"
+	tail -n 60 "$WORK/stdout.txt"
+	[ -f "$WORK/debug.txt" ] && { echo "---- debug.txt ----"; grep -E 'ERROR|WARNING' "$WORK/debug.txt" | tail -n 40; }
+	exit 1
+fi
+if grep -qE 'ERROR\[' "$WORK/debug.txt"; then
+	echo "---- debug.txt にエラーがあります ----"
+	grep -E 'ERROR\[' "$WORK/debug.txt"
+	exit 1
+fi
+echo "サーバー起動テスト：成功（終了コード $code）"

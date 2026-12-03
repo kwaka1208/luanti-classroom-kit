@@ -47,5 +47,8 @@ files["game/lck/mods/lck_accounts/"] = { globals = { "lck_accounts" }, read_glob
 files["game/lck/mods/lck_blocks/"] = { globals = { "lck_blocks" }, read_globals = { "lck_core" } }
 files["game/lck/mods/lck_submit/"] = { globals = { "lck_submit" }, read_globals = { "lck_core" } }
 
+-- サーバー起動テスト（tests/server）
+files["tests/server/"] = { read_globals = { "lck_core", "lck_accounts", "lck_blocks", "lck_submit" } }
+
 -- テスト（busted）
 files["**/spec/"] = { std = "+busted" }
