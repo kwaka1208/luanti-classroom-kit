@@ -45,6 +45,21 @@
 | `worldedit` | **AGPL-3.0-only** | ゲームに依存しない。ただし **AGPL** なので、このリポジトリのライセンスを決めるときに考える必要がある（ネットワーク越しに使わせる場合もソースの提供が求められる） |
 | `teacher` | LGPL-3.0-or-later | `flow`、`modlib`、`settings_loader`、`logging` など依存が多い。チュートリアルの中身はゲームごとに作る必要がある。**v0.1 には入れず、必要になったら検討**を提案する |
 
+## 授業用ゲームに組み込んだときの動作（2026-12-03 に確認）
+
+このキットは土台のゲームの MOD を `game/lck/mods/_vendor/<名前>/` に入れて、別のゲーム（`lck`）として動かします。公式の Docker イメージ（Luanti 5.18.1）で、両方をこの形で起動して確かめました。
+
+| | Mineclonia | VoxeLibre |
+|---|---|---|
+| 起動 | 起動する（下の手当てが必要） | 起動する（下の手当てを勧める） |
+| 必要な手当て | ゲームのルートの `README.md` から版を読む。**ないと起動時にエラーで止まる**。→ `README.md` を `game/lck/` に置く | ゲームのルートの `game.conf` の `version` を読む。ないと警告を出し、版を 0.87 とみなす（古いワールドの変換などの判断に使われる）。→ `game/lck/game.conf` に `version` を写す |
+| `first_mod` / `last_mod` | `mcl_init` / `_mcl_autogroup` を写す | なし |
+| 起動時の警告 | 0 件 | 2 件（上の版の警告と、構造物の登録順の警告 1 件） |
+| `lck_core` の溶岩の設定 | 溶岩 4 種類（地上・ネザー、源・流れ）に効いた | 同じく 4 種類に効いた |
+| 権限のプリセット | classroom・areas の権限を含めて付いた | 同じ |
+
+どちらの手当ても `tools/fetch-deps` と `game/lck/game.conf` で吸収できる量で、判断の決め手にはなりません。
+
 ## 両方に共通する注意点
 
 - どちらも、ゲームに同梱の `minetest.conf` で `enable_client_modding = true`、`csm_restriction_flags = 0` にしている。このキットはクライアント側 MOD を使わないので、`config/` のひな形で上書きする
