@@ -7,7 +7,7 @@
 完了条件：`docker compose up` でサーバーが起動し、名簿 CSV の生徒が Windows・Mac・Chromebook から接続して、建築できる。教員の権限で Classroom と areas が使える。
 
 - [x] 最新の Luanti 安定版を確認し、`docs/decisions.md` に対象バージョンを記録する
-- [ ] 土台のゲームの比較表を作る（Mineclonia と VoxeLibre。下の観点で）→ オーナーに判断を求める
+- [x] 土台のゲームの比較表を作る（Mineclonia と VoxeLibre。下の観点で）→ オーナーに判断を求める（[比較表](base-game-comparison.md)。判断待ち）
   - Android（Chromebook）での軽さ、ライセンス、更新の頻度、子ども向けにしたときに外す要素の多さ、同梱する MOD との相性
 - [ ] リポジトリの土台：`.luacheckrc`、`.editorconfig`、CI（luacheck）
 - [ ] `deps.lock.json` の形式を決め、`tools/fetch-deps` を作る

@@ -32,6 +32,7 @@ Luanti は無料で軽く、自分のサーバーで動かせるので、授業�
 - [lck_blocks 仕様](docs/lck_blocks-spec.md)：ブロックプログラミングの命令と通信の仕様
 - [ロードマップ](docs/roadmap.md)：v0.1〜v0.3 のタスクと完了条件
 - [決定事項・未決事項](docs/decisions.md)
+- [土台のゲームの比較](docs/base-game-comparison.md)
 
 ---
 

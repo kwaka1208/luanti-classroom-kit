@@ -15,10 +15,10 @@
 
 | 項目 | 候補 | 決めるタイミング |
 |---|---|---|
-| 土台のゲーム | Mineclonia / VoxeLibre | v0.1 の比較表のあと |
+| 土台のゲーム | Mineclonia / VoxeLibre。比較表は [base-game-comparison.md](base-game-comparison.md)。**推奨は Mineclonia**（配る素材が小さい、マルチプレイの性能重視、peaceful の設定がある）。**オーナーの判断待ち** | v0.1 の比較表のあと |
 | このリポジトリのライセンス | 土台のゲームのライセンス（GPL 系）に合わせる案が有力 | 土台のゲームが決まったとき |
 | companion の実装言語 | Node.js（案） | v0.2 の最初 |
-| 同梱する既存 MOD の最終一覧 | classroom、areas、worldedit、teacher など | v0.1 の途中 |
+| 同梱する既存 MOD の最終一覧 | classroom、areas、worldedit、teacher など。worldedit は AGPL-3.0、teacher は依存が多いので v0.1 では外す案（比較表の「同梱予定の MOD との相性」） | v0.1 の途中 |
 
 ## Luanti のバージョン確認の記録
 
