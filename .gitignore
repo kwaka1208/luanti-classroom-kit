@@ -1,0 +1,25 @@
+# 取り込んだ依存（tools/fetch-deps が作る）
+/game/lck/mods/_vendor/
+/.deps-cache/
+
+# 名簿・パスワード（コミットしない）
+roster.csv
+roster.out.csv
+*.secret
+.env
+
+# サーバーの実行時データ
+/run/
+/worlds/*/players/
+/worlds/*/auth.sqlite
+/worlds/*/players.sqlite
+/worlds/*/mod_storage.sqlite
+/worlds/*/lck_submit/
+debug.txt
+
+# Node.js
+node_modules/
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,42 @@
+# ロードマップ
+
+上から順に進めます。終わったタスクはチェックを付けます。「要実機確認」は、オーナー（わか）が実際の端末で確かめる項目です。
+
+## v0.1：サーバーが立ち、名簿の生徒だけが入れる
+
+完了条件：`docker compose up` でサーバーが起動し、名簿 CSV の生徒が Windows・Mac・Chromebook から接続して、建築できる。教員の権限で Classroom と areas が使える。
+
+- [ ] 最新の Luanti 安定版を確認し、`docs/decisions.md` に対象バージョンを記録する
+- [ ] 土台のゲームの比較表を作る（Mineclonia と VoxeLibre。下の観点で）→ オーナーに判断を求める
+  - Android（Chromebook）での軽さ、ライセンス、更新の頻度、子ども向けにしたときに外す要素の多さ、同梱する MOD との相性
+- [ ] リポジトリの土台：`.luacheckrc`、`.editorconfig`、CI（luacheck）
+- [ ] `deps.lock.json` の形式を決め、`tools/fetch-deps` を作る
+- [ ] `game/lck` の `game.conf` と `lck_core`（権限プリセット、`/lck_help`、授業向けの既定値）
+- [ ] `lck_accounts`（名簿の読み込み、パスワードの自動作成、名簿にない人を断る）
+- [ ] `config/` にサーバー設定のひな形
+- [ ] `dist/docker`：Luanti サーバーの Docker 構成（amd64 / arm64）
+- [ ] 教員向けの手引き `docs/guide/setup.md`（起動 → 名簿 → 接続先を伝える）
+- [ ] 要実機確認：Windows・Mac・Chromebook から接続できる
+- [ ] 要実機確認：Mac で公式版を開くとき、Gatekeeper の警告で止まらないか。止まる場合の手順
+- [ ] 要実機確認：各端末で、日本語入力（IME）でチャットできるか
+- [ ] 要実機確認：Chromebook の管理コンソールで Luanti のアプリを許可する手順
+- [ ] 要実機確認：40 人が同時に入ったときの負荷（Raspberry Pi 5 と PC サーバー）
+
+## v0.2：ブロックプログラミング
+
+完了条件：生徒が `/code` でロボットを出し、ブラウザの Blockly でプログラムを組んで動かせる。
+
+- [ ] companion の土台（Node.js、エディタの配信、API）
+- [ ] Blockly のブロック定義と、JSON への変換
+- [ ] `lck_blocks`：ロボット、ペアリング、JSON の検査、命令の実行、状態の報告
+- [ ] 制限（命令数、範囲、許可ブロック、保護区画）
+- [ ] `dist/docker` に companion を追加する
+- [ ] 要実機確認：Chromebook で Luanti とブラウザを並べて使えるか
+
+## v0.3：提出・教材・Windows 版
+
+- [ ] `lck_submit`（`/submit`、`/submissions`）
+- [ ] 同梱 MOD の日本語訳（`patches/locale/`）
+- [ ] 配布用ワールド 2 本と授業案（`worlds/`、`docs/lessons/`）
+- [ ] 更新チェックの GitHub Actions（Luanti 本体と ContentDB）
+- [ ] `dist/windows`：Windows Server 向けの zip とサービス登録スクリプト
