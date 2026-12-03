@@ -14,12 +14,13 @@
 - [x] `game/lck` の `game.conf` と `lck_core`（権限プリセット、`/lck_help`、授業向けの既定値）。土台のゲームの `first_mod` などは、決まってから足す
 - [x] `lck_accounts`（名簿の読み込み、パスワードの自動作成、名簿にない人を断る）
 - [x] `config/` にサーバー設定のひな形（`config/minetest.conf.example`）
-- [ ] `dist/docker`：Luanti サーバーの Docker 構成（amd64 / arm64）
+- [x] `dist/docker`：Luanti サーバーの Docker 構成（amd64 / arm64）。amd64 はビルドと起動を確認済み
 - [ ] 教員向けの手引き `docs/guide/setup.md`（起動 → 名簿 → 接続先を伝える）
 - [ ] 要実機確認：Windows・Mac・Chromebook から接続できる
 - [ ] 要実機確認：Mac で公式版を開くとき、Gatekeeper の警告で止まらないか。止まる場合の手順
 - [ ] 要実機確認：各端末で、日本語入力（IME）でチャットできるか
 - [ ] 要実機確認：Chromebook の管理コンソールで Luanti のアプリを許可する手順
+- [ ] 要実機確認：Raspberry Pi 5（arm64）で `dist/docker` の `./setup.sh` → `docker compose up -d` で起動する
 - [ ] 要実機確認：40 人が同時に入ったときの負荷（Raspberry Pi 5 と PC サーバー）
 
 ## v0.2：ブロックプログラミング

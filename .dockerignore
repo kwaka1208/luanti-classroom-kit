@@ -1,0 +1,16 @@
+# ビルドに使わないもの（外部の MOD はビルドの中で deps.lock.json から取り込む）
+.git
+.github
+.deps-cache
+game/lck/mods/_vendor
+**/__pycache__
+node_modules
+docs
+tests
+dist/docker/data
+dist/docker/config/minetest.conf
+dist/docker/.env
+**/roster.csv
+**/roster.out.csv
+*.secret
+.env

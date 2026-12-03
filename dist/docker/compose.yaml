@@ -1,0 +1,18 @@
+# 使い方は docs/guide/setup.md
+#   ./setup.sh        # 初回だけ（data/ と config/minetest.conf と .env を作る）
+#   docker compose up -d
+services:
+  luanti:
+    build:
+      context: ../..
+      dockerfile: dist/docker/Dockerfile
+    image: luanti-classroom-kit:local
+    # data/ に書けるように、ホストのユーザーで動かす（setup.sh が .env に書く）
+    user: "${LCK_UID:-1000}:${LCK_GID:-1000}"
+    ports:
+      - "${LCK_PORT:-30000}:30000/udp"
+    volumes:
+      - ./data:/data
+      - ./config/minetest.conf:/etc/minetest/minetest.conf:ro
+    restart: unless-stopped
+    stop_grace_period: 30s

@@ -23,6 +23,7 @@ import os
 import shutil
 import sys
 import tempfile
+import urllib.error
 import urllib.request
 import zipfile
 from pathlib import Path
@@ -83,8 +84,14 @@ def sha256_of(path: Path) -> str:
 
 def http_get(url: str) -> bytes:
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    with urllib.request.urlopen(req, timeout=120) as res:
-        return res.read()
+    try:
+        with urllib.request.urlopen(req, timeout=120) as res:
+            return res.read()
+    except urllib.error.URLError as e:
+        hint = ""
+        if "CERTIFICATE_VERIFY_FAILED" in str(e):
+            hint = "\n  証明書を確かめられません。プロキシが独自の証明書を使う場合は、SSL_CERT_FILE でその CA 証明書を指定してください"
+        raise FetchError(f"ダウンロードできません: {url}\n  {e}{hint}") from e
 
 
 def cached_archive(pkg: dict, offline: bool) -> Path:
@@ -251,17 +258,38 @@ def cmd_fetch(offline: bool) -> None:
     print("完了")
 
 
+DOCKERFILE = ROOT / "dist" / "docker" / "Dockerfile"
+
+
+def check_docker_images(lock: dict) -> list[str]:
+    """dist/docker/Dockerfile の ARG のイメージが lock と同じか。"""
+    if not DOCKERFILE.exists():
+        return []
+    text = DOCKERFILE.read_text(encoding="utf-8")
+    want = {"LUANTI_IMAGE": lock["engine"]["docker_image"]}
+    if lock.get("build_images", {}).get("python"):
+        want["PYTHON_IMAGE"] = lock["build_images"]["python"]
+    bad = []
+    for arg, image in want.items():
+        if f"ARG {arg}={image}\n" not in text:
+            bad.append(f"dist/docker/Dockerfile の {arg} が deps.lock.json（{image}）と違います")
+    return bad
+
+
 def cmd_check() -> None:
     lock = load_lock()
-    bad = []
+    bad = check_docker_images(lock)
+    missing = []
     for pkg in lock["packages"]:
         stamp = read_stamp(pkg)
         if stamp is None:
-            bad.append(f"{pkg['name']}: 取り込まれていません")
+            missing.append(f"{pkg['name']}: 取り込まれていません")
         elif stamp.get("sha256") != pkg["source"]["sha256"]:
-            bad.append(f"{pkg['name']}: lock と違う版が入っています")
+            missing.append(f"{pkg['name']}: lock と違う版が入っています")
+    if missing:
+        bad += missing + ["→ python3 tools/fetch-deps を実行してください"]
     if bad:
-        raise FetchError("\n".join(bad) + "\n→ python3 tools/fetch-deps を実行してください")
+        raise FetchError("\n".join(bad))
     print("lock と合っています")
 
 

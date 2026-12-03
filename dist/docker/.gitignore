@@ -1,0 +1,4 @@
+# 実行時のデータ・設定（setup.sh が作る）
+/data/
+/config/minetest.conf
+/.env
