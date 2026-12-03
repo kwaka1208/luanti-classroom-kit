@@ -29,7 +29,7 @@ Luanti（旧 Minetest）を学校の授業で使えるようにする、サー�
 
 ## 技術的な前提
 
-- 対象とする Luanti は **5.17 系**。作業を始めるときに最新の安定版を確認し、新しい版があれば `docs/decisions.md` に記録してから上げる
+- 対象とする Luanti は **5.18 系**（`docs/decisions.md` の記録を正とする）。作業を始めるときに最新の安定版を確認し、新しい版があれば `docs/decisions.md` に記録してから上げる
 - MOD は Lua（LuaJIT）で書く。API は `core.*` を使い、古い `minetest.*` は使わない
 - 自作の MOD には `lck_` の接頭辞を付ける（例：`lck_blocks`、`lck_accounts`、`lck_submit`）。ContentDB 上の既存 MOD と名前がぶつからないようにするため
 - Lua は `luacheck` を通す。設定はリポジトリの `.luacheckrc` に置く
