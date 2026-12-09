@@ -68,7 +68,7 @@ Python 3.9 以上の標準ライブラリだけで動きます（Windows・Mac�
 ### `kind: game`（土台のゲーム）の扱い
 
 - ゲームの `mods/` の中身だけを `dest` に展開し、`modpack.conf` を書きます。Mineclonia や VoxeLibre の `mods/CORE` のような入れ子のモッドパックも、そのまま読まれます
-- `game.conf`・`minetest.conf`・`settingtypes.txt` は `.deps-cache/game-files/<name>/` に参照用として置きます。`first_mod` / `last_mod` などは `game/lck/game.conf` に手で写します
+- `game.conf`・`minetest.conf`・`settingtypes.txt` は `.deps-cache/game-files/<name>/` に参照用として置きます。`first_mod` / `last_mod` は `game/lck/game.conf` に、`minetest.conf` の項目は `game/lck/minetest.conf` に手で写します。**土台のゲームの版を上げたら、この 2 つを見比べてください**
 
 ### `patches/locale/`
 

@@ -19,6 +19,22 @@
   "vendor_dir": "game/lck/mods/_vendor",
   "packages": [
     {
+      "name": "mineclonia",
+      "kind": "game",
+      "version": "0.124.1",
+      "license": "GPL-3.0-or-later",
+      "media_license": "CC-BY-SA-4.0 ほか（CC-BY-SA-3.0、CC-BY-4.0、CC0 が混在。LEGAL.md）",
+      "source": {
+        "type": "contentdb",
+        "package": "ryvnf/mineclonia",
+        "release": 39595,
+        "commit": null,
+        "url": "https://cdn.content.luanti.org/uploads/b29a3227e2.zip",
+        "sha256": "e25bcf448ec5431c662a31271ec56f53828199e514edfdc635a4c346e4e7b1db"
+      },
+      "dest": "game/lck/mods/_vendor/mineclonia"
+    },
+    {
       "name": "classroom",
       "kind": "mod",
       "version": "0.3.4",

@@ -7,11 +7,11 @@
 完了条件：`docker compose up` でサーバーが起動し、名簿 CSV の生徒が Windows・Mac・Chromebook から接続して、建築できる。教員の権限で Classroom と areas が使える。
 
 - [x] 最新の Luanti 安定版を確認し、`docs/decisions.md` に対象バージョンを記録する
-- [x] 土台のゲームの比較表を作る（Mineclonia と VoxeLibre。下の観点で）→ オーナーに判断を求める（[比較表](base-game-comparison.md)。判断待ち）
+- [x] 土台のゲームの比較表を作る（Mineclonia と VoxeLibre。下の観点で）→ オーナーに判断を求める（[比較表](base-game-comparison.md)。2026-12-09 に Mineclonia に決定）
   - Android（Chromebook）での軽さ、ライセンス、更新の頻度、子ども向けにしたときに外す要素の多さ、同梱する MOD との相性
 - [x] リポジトリの土台：`.luacheckrc`、`.editorconfig`、CI（luacheck）
-- [x] `deps.lock.json` の形式を決め、`tools/fetch-deps` を作る（[deps-lock.md](deps-lock.md)。土台のゲームは決まってから lock に足す）
-- [x] `game/lck` の `game.conf` と `lck_core`（権限プリセット、`/lck_help`、授業向けの既定値）。土台のゲームの `first_mod` などは、決まってから足す
+- [x] `deps.lock.json` の形式を決め、`tools/fetch-deps` を作る（[deps-lock.md](deps-lock.md)）
+- [x] `game/lck` の `game.conf` と `lck_core`（権限プリセット、`/lck_help`、授業向けの既定値）。土台の Mineclonia を組み込み済み
 - [x] `lck_accounts`（名簿の読み込み、パスワードの自動作成、名簿にない人を断る）
 - [x] `config/` にサーバー設定のひな形（`config/minetest.conf.example`）
 - [x] `dist/docker`：Luanti サーバーの Docker 構成（amd64 / arm64）。amd64 はビルドと起動を確認済み

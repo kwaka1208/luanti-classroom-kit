@@ -50,7 +50,7 @@ register_liquid("water", { water = 3, liquid = 3 })
 local tests = {}
 -- 実行の順番。状態を変えるテスト（読み直し、パスワードの作り直し）は後ろに置く
 local order = {
-	"settings_from_game_conf", "lava_override", "roles", "help",
+	"settings_from_game_conf", "base_game", "lava_override", "roles", "help",
 	"roster_parse", "roster_loaded", "prejoin", "generate_password",
 	"roster_reload_is_idempotent", "passwd_command",
 }
@@ -70,6 +70,20 @@ local function ensure_players()
 			auth.create_auth(name, core.get_password_hash(name, "x"))
 		end
 	end
+end
+
+function tests.base_game()
+	-- 土台の Mineclonia が読み込まれ、建築に使うブロックと、マップ生成用の別名がそろっている
+	for _, node in ipairs({ "mcl_core:stone", "mcl_core:dirt_with_grass", "mcl_core:wood", "mcl_core:glass" }) do
+		check(core.registered_nodes[node], node .. " がない")
+	end
+	for _, alias in ipairs({ "mapgen_stone", "mapgen_water_source", "mapgen_river_water_source" }) do
+		local target = core.registered_aliases[alias]
+		check(target and core.registered_nodes[target], "マップ生成用の別名 " .. alias .. " がない")
+	end
+	-- 土台のゲームの溶岩にも lck_core の設定が効いている
+	check(core.registered_nodes["mcl_core:lava_source"].liquid_range == 0, "Mineclonia の溶岩が流れる")
+	check(core.settings:get_bool("mcl_singlenode_mapgen") == false, "mcl_singlenode_mapgen が false ではない")
 end
 
 function tests.roles()

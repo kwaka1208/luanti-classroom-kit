@@ -318,6 +318,9 @@ def cmd_pin(package: str, release_id: int) -> None:
         "dest": f"game/lck/mods/_vendor/{info['name']}",
     }
     print(json.dumps(entry, ensure_ascii=False, indent=2))
+    if not entry["license"]:
+        print("注意: ContentDB がライセンスを返しませんでした。パッケージの LICENSE などで確かめて、license を書いてください",
+              file=sys.stderr)
 
 
 def main() -> int:
