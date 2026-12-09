@@ -27,7 +27,7 @@
 
 完了条件：生徒が `/code` でロボットを出し、ブラウザの Blockly でプログラムを組んで動かせる。
 
-- [ ] companion の土台（Node.js、エディタの配信、API）
+- [x] companion の土台（Node.js、エディタの配信、API）。API の細部は [lck_blocks-spec.md](lck_blocks-spec.md) に書き足した
 - [ ] Blockly のブロック定義と、JSON への変換
 - [ ] `lck_blocks`：ロボット、ペアリング、JSON の検査、命令の実行、状態の報告
 - [ ] 制限（命令数、範囲、許可ブロック、保護区画）

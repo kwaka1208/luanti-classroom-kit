@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ロボットのプログラム</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="bar">
+    <h1>ロボットのプログラム</h1>
+    <p id="who" class="who" hidden></p>
+  </header>
+
+  <main>
+    <section id="pair-view" class="card" hidden>
+      <h2>ロボットとつなぐ</h2>
+      <p>ゲームの中で <kbd>/code</kbd> と入力すると、4 けたの数字が出ます。その数字を入れてください。</p>
+      <form id="pair-form" autocomplete="off">
+        <label for="code">ペアリングコード</label>
+        <input id="code" name="code" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required>
+        <button type="submit">つなぐ</button>
+      </form>
+      <p id="pair-error" class="error" role="alert"></p>
+    </section>
+
+    <section id="editor-view" hidden>
+      <div id="editor" class="editor">
+        <p class="placeholder">ここにブロックのエディタが入ります（準備中）。</p>
+      </div>
+      <div class="actions">
+        <button id="run" type="button" disabled>実行</button>
+        <p id="status" class="status" role="status"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <a href="https://crssrds.jp/" target="_blank" rel="noopener noreferrer">© crossroads inc.</a>
+  </footer>
+</body>
+</html>

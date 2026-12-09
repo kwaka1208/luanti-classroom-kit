@@ -20,6 +20,19 @@ jobs:
       - name: luacheck
         run: luacheck .
 
+  companion:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: companion
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26.15.0
+      - run: npm ci
+      - run: npm test
+
   deps:
     runs-on: ubuntu-24.04
     steps:
