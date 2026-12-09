@@ -36,6 +36,12 @@ Luanti は無料で軽く、自分のサーバーで動かせるので、授業�
 - [土台のゲームの比較](docs/base-game-comparison.md)
 - [deps.lock.json と tools/fetch-deps](docs/deps-lock.md)
 
+## ライセンス
+
+- コード：[GPL-3.0-or-later](LICENSE)
+- 文書・授業案（`docs/` など）：[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.ja)
+- `tools/fetch-deps` で取り込む土台のゲームと MOD は、それぞれのライセンスに従います（`deps.lock.json` に記録）
+
 ---
 
 <a href="https://crssrds.jp/" target="_blank" rel="noopener noreferrer">© crossroads inc.</a>

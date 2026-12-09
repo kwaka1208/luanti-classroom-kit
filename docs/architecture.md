@@ -51,11 +51,11 @@ luanti-classroom-kit/
 - 土台のゲームの MOD 群を取り込み、そこに既存 MOD と自作 MOD を足して、1 つの Luanti ゲームにする
 - 土台のゲームは **Mineclonia**（`docs/decisions.md`）。土台に依存する処理は `lck_core` の中に閉じ込め、差し替えやすくする
 - 土台のゲームの `game.conf`（`first_mod` / `last_mod`）と `minetest.conf` は、別のゲームとして動かすと読まれないので、`game/lck/` の同じ名前のファイルに写す。Mineclonia はゲームのルートの `README.md` を読むので、`game/lck/README.md` を置く
-- 同梱する既存 MOD の候補：`classroom`（rubenwardy）、`areas`、`worldedit`、`teacher`。最終的な一覧は v0.1 で決める
+- 同梱する既存 MOD は `classroom`（rubenwardy）と `areas` の 2 つ（`docs/decisions.md`）。`worldedit` と `teacher` は v0.1 では入れない
 
 ### lck_core
 
-- 権限のプリセット：`student`（建てる・壊す・チャットのみ）と `teacher`（classroom、areas、worldedit、kick など）
+- 権限のプリセット：`student`（建てる・壊す・チャットのみ）と `teacher`（classroom、areas、kick など。worldedit を足したときはその権限も）
 - `/lck_help`：日本語のコマンド一覧を表示する
 - 授業向けの既定値：PvP なし、溶岩・火の広がりなし、などを設定で切り替えられるようにする
 
